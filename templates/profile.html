@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ name }} — Profile Card</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <main class="page">
+    <h1>Your Profile Card</h1>
+
+    <div class="profile-card">
+      {% if image_url %}
+        <img class="avatar" src="{{ image_url }}" alt="Profile photo of {{ name }}">
+      {% else %}
+        <div class="avatar avatar-fallback">{{ initials }}</div>
+      {% endif %}
+      <h2>{{ name }}</h2>
+      {% if bio %}
+        <p class="bio">{{ bio }}</p>
+      {% else %}
+        <p class="bio bio-empty">No bio added.</p>
+      {% endif %}
+    </div>
+
+    <p class="actions"><a href="{{ url_for('index') }}">Create another card</a></p>
+  </main>
+</body>
+</html>
